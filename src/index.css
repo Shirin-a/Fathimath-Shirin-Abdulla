@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark-bg: #0f172a;
+  --color-dark-card: #1e293b;
+  --color-dark-surface: #334155;
+  --color-ece-blue: #3b82f6;
+  --color-ece-purple: #8b5cf6;
+  --color-ece-glow: transparent;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #0f172a;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Utilities (Glow disabled for a cleaner look) */
+.glow-blue {
+  text-shadow: none;
+}
+
+.glow-purple {
+  text-shadow: none;
+}
+
+.box-glow-blue {
+  box-shadow: none;
+}
+
+.box-glow-purple {
+  box-shadow: none;
+}
+
+/* Cleaner panel styling */
+.glass-panel {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+}
+
+.glass-panel:hover {
+  border-color: #475569;
+}
+
+.glass-nav {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid #334155;
+}
+
+/* ECE / Grid Background Pattern */
+.ece-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #030408;
+}
+::-webkit-scrollbar-thumb {
+  background: #101222;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1e1b4b;
+  border-color: rgba(14, 165, 233, 0.3);
+}
+
+/* Custom glow borders */
+@keyframes borderGlow {
+  0%, 100% {
+    border-color: rgba(14, 165, 233, 0.2);
+  }
+  50% {
+    border-color: rgba(168, 85, 247, 0.4);
+  }
+}
+
+.border-glow-animate {
+  animation: borderGlow 6s infinite;
+}
